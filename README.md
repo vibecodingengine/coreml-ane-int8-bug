@@ -26,6 +26,9 @@ These limits were measured on this kind of graph. Other graphs can have other li
 Tested on one machine only: MacBook Pro M5 (Mac17,2), macOS 27.3.1 (26C91), coremltools 9.0. No iPhone or other chip was tested.
 Results from other devices are welcome as issues.
 
+27.3.1 was the newest release on 2026-12-30. In macOS 27.4 beta 1 (26D5036l) the faulty code is unchanged, so the bug is most likely still
+there. We compared the code of the compiler, but did not run the beta.
+
 ## How to avoid it
 
 **Quantize both inputs of the add or multiply too**, not only its result. This costs a little precision. `python workarounds.py` gives 3 on
