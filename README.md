@@ -34,6 +34,12 @@ the Neural Engine with it.
 Splitting the convolutions yourself into parts of 1 MiB does not help: with an add per part and a concat at the end, the same script gives
 0.0000458 instead of 3.
 
-This is a bug in the Core ML framework, not in the coremltools package.
+## Why
 
-MIT license.
+The Neural Engine compiler in macOS gives the wrong type to a tensor. When it splits the large convolutions, its pass
+`MirOpt::ChainingCanonicalizer` also splits the add, and copies the output type of the new adds from their Float16 inputs.
+[compiler/](compiler/README.md) shows the place, and that correcting the type in a debugger corrects the compiled instructions.
+
+So this is a bug in the Core ML framework, not in the coremltools package.
+
+MIT license. `compiler/anecc.m` is by 751K, also MIT.
